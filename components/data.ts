@@ -303,7 +303,7 @@ export const history: Commit[] = [
 export const contact = {
   email: "rayyanhabib1@gmail.com",
   // Re-export the CV from the doc and replace these files when it changes.
-  cv: { href: "/cv/Muhammad-Rayyan-CV.pdf", file: "Muhammad-Rayyan-CV.pdf", pages: 3, size: "114 KB" },
+  cv: { href: "/cv/Muhammad-Rayyan-CV.pdf", file: "Muhammad-Rayyan-CV.pdf", pages: 3, size: "113 KB" },
   github: "https://github.com/rayyan351",
   linkedin: "https://www.linkedin.com/in/muhammad-rayyandev",
 };
