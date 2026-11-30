@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { contact } from "./data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -87,6 +88,12 @@ export default function Hero() {
         <div className="hero__actions hero__reveal">
           <a className="btn btn--solid" href="#work">See my work</a>
           <a className="btn btn--ghost" href="#contact">Get in touch</a>
+          <a className="hero__cv" href={contact.cv.href} download={contact.cv.file}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Download CV
+          </a>
         </div>
       </div>
     </section>

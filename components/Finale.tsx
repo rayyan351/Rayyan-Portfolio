@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { contact } from "./data";
+import CvSheet from "./CvSheet";
 import FinaleField from "./FinaleField";
 
 /*
@@ -248,6 +249,8 @@ export default function Finale() {
           <a className="finale__link" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a className="finale__link" href={contact.github} target="_blank" rel="noreferrer">GitHub</a>
         </div>
+
+        <CvSheet />
 
         <div className="finale__meta">
           <span>Drawn like a section on a blueprint, one hatch at a time.</span>
