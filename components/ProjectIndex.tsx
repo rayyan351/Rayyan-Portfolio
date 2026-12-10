@@ -11,7 +11,7 @@ export default function ProjectIndex() {
         <div className="section__head">
           <h2 className="section__title" id="index-title">Every project</h2>
           <p className="section__intro">
-            Four of them can be watched from idea to ship: the sketch, the design, the real code and
+            Five of them can be watched from idea to ship: the sketch, the design, the real code and
             the site that went live.
           </p>
         </div>
