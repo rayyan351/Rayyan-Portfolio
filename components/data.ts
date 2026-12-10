@@ -25,6 +25,57 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "alerts",
+    video: "/reel/alerts.mp4",
+    excerpt: [
+      {
+        file: "apps/worker/src/lease.ts",
+        lines: ["export async function acquireLease(db: Db, holder: string, now: Date, ttlMs: number) {", "  const value = { holder, until: new Date(now.getTime() + ttlMs).toISOString() };", "  const rows = await db", "    .insert(appState)", "    .values({ key: KEY, value, updatedAt: now })", "    .onConflictDoUpdate({", "      target: appState.key,", "      set: { value, updatedAt: now },", "      setWhere: sql`(${appState.value}->>'until')::timestamptz < ${now.toISOString()}::timestamptz`,", "    })", "    .returning({ key: appState.key });", "  return rows.length > 0;"],
+      },
+      {
+        file: "packages/vault/src/index.ts",
+        lines: ["export function seal(publicKey: string, plaintext: string, context: string): string {", "  const recipient = importPublic(publicKey);", "  const eph = generateKeyPairSync(\"x25519\");", "  const key = deriveKey(diffieHellman({ privateKey: eph.privateKey, publicKey: recipient }), ephRaw, recipientRaw);", "  const iv = randomBytes(12);", "  const cipher = createCipheriv(\"aes-256-gcm\", key, iv);", "  cipher.setAAD(aadFor(keyId, context));", "  const body = Buffer.concat([cipher.update(plaintext, \"utf8\"), cipher.final(), cipher.getAuthTag()]);", "  return [VERSION, keyId, b64(ephRaw), b64(iv), b64(body)].join(\".\");"],
+      },
+    ],
+    name: "Bahria Alerts",
+    kind: "Phone-first alert app for Bahria University students",
+    year: "2026",
+    stack: ["Next.js 16", "TypeScript", "Neon Postgres + Drizzle", "Web push", "Kotlin widget"],
+    live: "https://bahria-alerts.vercel.app",
+    code: "https://github.com/rayyan351/bahria-alerts",
+    shot: "/work/alerts-desktop-hero.webp",
+    shotAlt: "Three phones showing Bahria Alerts: the Alerts feed, the Today screen with the class on now, and attendance by course",
+    mobileShot: "/work/alerts-mobile-hero.webp",
+    accent: "#6b62f0",
+    steps: [
+      "Bahria's LMS and CMS send no alerts, so students miss new assignments, deadline changes and attendance marks. I wanted a phone notification the moment anything changes.",
+      "Phone-first, light and minimal: a Today screen with the class on now and whether it was marked, plus Alerts, Courses, Attendance and Exams, and a native Android home-screen widget.",
+      "A TypeScript monorepo: strict portal parsers that refuse a changed layout, a pure rules engine, a checker on Neon Functions and a Next.js app. Passwords are sealed with X25519 and AES-256-GCM, so the web app can never read them.",
+      "Live on Vercel and Neon, checking every 30 minutes by day and every 5 minutes during class for attendance. Rebuilt in Node.js after a Python version crashed at 30 users, with about 290 tests running in CI on every push.",
+    ],
+    wireframe: [
+      [114, 124, 330, 693],
+      [996, 124, 330, 693],
+      [522, 34, 396, 832],
+      [548, 66, 150, 40],
+      [548, 150, 343, 194],
+      [548, 409, 343, 304],
+      [548, 769, 343, 62],
+    ],
+    tree: [
+      { depth: 0, name: "apps", dir: true },
+      { depth: 1, name: "worker/src/cycle.ts", note: "one check: read, diff, notify" },
+      { depth: 1, name: "web/src/app", dir: true, note: "Next.js on Vercel" },
+      { depth: 1, name: "android", dir: true, note: "Kotlin + Glance widget" },
+      { depth: 0, name: "packages", dir: true },
+      { depth: 1, name: "portal-client", dir: true, note: "strict parsers" },
+      { depth: 1, name: "core", dir: true, note: "pure rules, no I/O" },
+      { depth: 1, name: "vault", dir: true, note: "sealed passwords" },
+      { depth: 1, name: "db/migrations", dir: true, note: "Drizzle" },
+      { depth: 0, name: "neon.ts", note: "scheduled triggers" },
+    ],
+  },
+  {
     id: "boc",
     video: "/reel/boc.mp4",
     admin: { video: "/reel/boc-admin.mp4", poster: "/reel/boc-admin.webp" },
@@ -273,6 +324,7 @@ export type ReelItem = {
 };
 
 export const reel: ReelItem[] = [
+  { id: "alerts", name: "Bahria Alerts", kind: "Phone-first alert app for students", video: "/reel/alerts.mp4", poster: "/reel/alerts.webp", href: "#build-alerts", action: "See how it's built", accent: "#6b62f0" },
   { id: "boc", name: "Burger O'Clock", kind: "Ordering platform and admin system", video: "/reel/boc.mp4", poster: "/reel/boc.webp", href: "#build-boc", action: "See how it's built", accent: "#f2b705" },
   { id: "yameen", name: "Yameen Munir", kind: "Portfolio for an AI developer", video: "/reel/yameen.mp4", poster: "/reel/yameen.webp", href: "https://yameenmunir-two.vercel.app", action: "Visit the site", accent: "#c47c5a" },
   { id: "luxscents", name: "LuxScents", kind: "Full-stack perfume store", video: "/reel/luxscents.mp4", poster: "/reel/luxscents.webp", href: "#build-luxscents", action: "See how it's built", accent: "#c9a45c" },
@@ -297,13 +349,13 @@ export const history: Commit[] = [
   { lane: "study", year: "2025", title: "BS Artificial Intelligence, Bahria University", short: "Bahria University", stop: "Bahria University", art: "semester", body: "Alongside it, a data analytics program in SQL and PostgreSQL, and the design team for Teknofest Pre-Event '25." },
   { lane: "work", year: "2025", title: "Nexus Infinity Tech website, on contract", short: "Nexus Infinity Tech", stop: "Nexus", art: "nexus", body: "Designed and built a London company's site with React, GSAP and Three.js." },
   { lane: "work", year: "2026", title: "Software development intern at CodeLabs", short: "CodeLabs internship", stop: "CodeLabs", art: "boc", body: "Built Burger O'Clock's ordering platform and admin system in a month." },
-  { lane: "now", year: "Now", title: "Studying AI and building for clients", short: "Now", stop: "Now", art: "now", body: "Open to remote and freelance work in the evenings, Pakistan time, which overlaps with US mornings." },
+  { lane: "now", year: "Now", title: "Studying AI and building for clients", short: "Now", stop: "Now", art: "now", body: "Running Bahria Alerts, an alert app for my university. Open to remote and freelance work in the evenings, Pakistan time, which overlaps with US mornings." },
 ];
 
 export const contact = {
   email: "rayyanhabib1@gmail.com",
   // Re-export the CV from the doc and replace these files when it changes.
-  cv: { href: "/cv/Muhammad-Rayyan-CV.pdf", file: "Muhammad-Rayyan-CV.pdf", pages: 3, size: "113 KB" },
+  cv: { href: "/cv/Muhammad-Rayyan-CV.pdf", file: "Muhammad-Rayyan-CV.pdf", pages: 3, size: "119 KB" },
   github: "https://github.com/rayyan351",
   linkedin: "https://www.linkedin.com/in/muhammad-rayyandev",
 };
